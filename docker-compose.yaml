@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  go-aws-s3-uploader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: go-aws-s3-uploader
+
+    ports:
+      - "8080:8080"
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
